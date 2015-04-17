@@ -1,4 +1,4 @@
-# Understanding the polling application
+# Source overview
 The poll example makes use of the [IInstallablePlugin](http://community.zimbra.com/developers/w/developer85/45320.iinstallableplugin-plugin-type) to enable self-installation.  The compiled DLL includes all of the factory widgets, pages, SQL scripts, javascript, CSS, etc that is required by the application to execute.  When the application is installed, it executes the appropriate install or upgrade SQL scripts, installs the polling pages into the site's group themes, installs the factory default implementations of its widgets, and adds its CSS file to the site theme. This makes the application easy to deploy and upgrade--its only ever a single file to deploy and the file can handle initial installs and upgrades to new versions.
 
 The source code exposes a REST API, an in-process API (Telligent.BigSocial.Polling.PublicAPI namespace), and a Widget API (See $telligent_v1_poll-based widget extensions in Widget Studio after installation) . It integrates with Zimbra Social via the following plugins:
