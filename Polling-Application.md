@@ -3,10 +3,10 @@ The poll example makes use of the [IInstallablePlugin](http://community.zimbra.c
 
 The source code exposes a REST API, an in-process API (Telligent.BigSocial.Polling.PublicAPI namespace), and a Widget API (See $telligent_v1_poll-based widget extensions in Widget Studio after installation). It integrates with Zimbra Social via the following plugins:
 
-* PollingApplication ([IPlugin](http://community.zimbra.com/developers/w/developer85/45256.iplugin-plugin-type), [IConfigurablePlugin](http://community.zimbra.com/developers/w/developer85/45274.iconfigurableplugin-plugin-type), [IRequiredConfigurationPlugin](http://community.zimbra.com/developers/w/developer85/45275.irequiredconfigurationplugin-plugin-type), [IInstallablePlugin](http://community.zimbra.com/developers/w/developer85/45320.iinstallableplugin-plugin-type), [IPluginGroup](http://community.zimbra.com/developers/w/developer85/45331.iplugingroup-plugin-type))
+## PollingApplication Plugin
+This PollingApplication plugin represents the "Polling Application" plugin shown in the main list of Manage Plugins within the Control Panel.  It uses [IConfigurablePlugin](http://community.zimbra.com/developers/w/developer85/45274.iconfigurableplugin-plugin-type) and [IRequiredConfigurationPlugin](http://community.zimbra.com/developers/w/developer85/45275.irequiredconfigurationplugin-plugin-type) to collect the database connection string and ensure that it is valid.  It makes use of [IInstallablePlugin](http://community.zimbra.com/developers/w/developer85/45320.iinstallableplugin-plugin-type) to manage installation, upgrading, and uninstallation of the database objects, pages, and navigation items.  Via [IPluginGroup](http://community.zimbra.com/developers/w/developer85/45331.iplugingroup-plugin-type), it defines the other plugins that are required to implement the functionality of the polling application:
 
-This PollingApplication plugin represents the "Polling Application" plugin shown in the main list of Manage Plugins within the Control Panel.  It uses IConfigurablePlugin and IRequiredConfigurationPlugin to collect the database connection string and ensure that it is valid.  It makes use of IInstallablePlugin to manage installation, upgrading, and uninstallation of the database objects, pages, and navigation items.  Via IPluginGroup, it defines the other plugins that are required to implement the functionality of the polling application:
-* PollContentType (IPlugin, IContentType, ITranslatablePlugin, ICommentableContentType, IAbuseCheckingContentType, ITaggableContentType, IHashtaggableContentType, IMentionContainingContentType, ISearchableContentType)
+* PollContentType ([IPlugin](http://community.zimbra.com/developers/w/developer85/45256.iplugin-plugin-type), IContentType, ITranslatablePlugin, ICommentableContentType, IAbuseCheckingContentType, ITaggableContentType, IHashtaggableContentType, IMentionContainingContentType, ISearchableContentType)
 Provides the integration details for polls within Zimbra Social.  It supports commenting, abuse, tags, hashtags, mentions, and searching core services.
 * PollSearchCategories (IPlugin, ISearchCategories, ITranslatablePlugin)
 Defines the "Poll" search category.
@@ -36,5 +36,6 @@ Exposes poll vote entities to Widget Studio.
 Exposes support for the "Poll" context to Widget Studio.
 * PollWidgetExtension (IPlugin, IScriptedContentFragmentExtension)
 Exposes the poll entity to Widget Studio.
-* PollActivityStoryType (IPlugin, ITranslatablePlugin, IActivityStoryType)
+
+## PollActivityStoryType
 This plugin is the only other plugin in the polling application that is not part of the "Polling Application" plugin's group.  This makes it possible to turn its functionality on and off separately from the polling application.  This plugin implements the activity story stream integration via IActivityStoryType and allows the stories to be translated into other languages via ITranslatablePlugin.
