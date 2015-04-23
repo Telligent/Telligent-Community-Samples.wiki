@@ -37,5 +37,5 @@ Exposes support for the "Poll" context to Widget Studio.
 * PollWidgetExtension (IPlugin, IScriptedContentFragmentExtension)
 Exposes the poll entity to Widget Studio.
 
-## PollActivityStoryType
+## [PollActivityStoryType](https://github.com/Telligent/Sample-Applications/blob/master/applications/Polling2013/Telligent.BigSocial.Polling/Plugins/ActivityStream/PollActivityStoryType.cs)
 This plugin is the only other plugin in the polling application that is not part of the "Polling Application" plugin's group.  This makes it possible to turn its functionality on and off separately from the polling application.  This plugin implements the activity story stream integration via IActivityStoryType and allows the stories to be translated into other languages via ITranslatablePlugin.
